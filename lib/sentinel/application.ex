@@ -8,8 +8,10 @@ defmodule Sentinel.Application do
   @impl true
   def start(_type, _args) do
     children = [
-      # Starts a worker by calling: Sentinel.Worker.start_link(arg)
-      # {Sentinel.Worker, arg}
+      {Finch, name: Sentinel.Finch},
+      {Task.Supervisor, name: Sentinel.TaskSupervisor},
+      Sentinel.Agents.Supervisor,
+      Sentinel.Coordinator
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html
